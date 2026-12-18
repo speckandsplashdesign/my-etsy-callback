@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Your Code Page</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; background: #fafafa; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 1.5rem; }
+  .label { font-weight: 600; margin: 1rem 0 0.3rem; }
+  .value { font-family: Consolas, Menlo, monospace; background: #fff; border: 1px solid #bbb; border-radius: 6px; padding: 0.6rem 0.8rem; word-break: break-all; user-select: all; -webkit-user-select: all; }
+  .error .value { border-color: #c33; }
+  .note { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ddd; font-size: 0.95rem; color: #444; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<h1>Your Code Page</h1>
+
+<div id="codeSection" hidden>
+  <p>Code received.</p>
+  <div class="label">Your code</div>
+  <div class="value" id="codeBox"></div>
+  <div class="label">State</div>
+  <div class="value" id="stateBox"></div>
+</div>
+
+<div id="errorSection" class="error" hidden>
+  <div class="label">Error</div>
+  <div class="value" id="errorBox"></div>
+  <div id="detailsBlock" hidden>
+    <div class="label">Details</div>
+    <div class="value" id="detailsBox"></div>
+  </div>
+</div>
+
+<p id="noneSection" hidden>No code received. This is normal if you opened this page directly.</p>
+
+<p class="note">This page stores nothing and sends nothing anywhere. Copy the code above back to Claude. It works once and expires in a few minutes.</p>
+
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  function get(name) {
+    var v = params.get(name);
+    return v ? v.slice(0, 2000) : "";
+  }
+  var code = get("code");
+  var state = get("state");
+  var error = get("error");
+  var details = get("error_description");
+
+  if (code) {
+    document.getElementById("codeBox").textContent = code;
+    document.getElementById("stateBox").textContent = state;
+    document.getElementById("codeSection").hidden = false;
+  }
+  if (error) {
+    document.getElementById("errorBox").textContent = error;
+    if (details) {
+      document.getElementById("detailsBox").textContent = details;
+      document.getElementById("detailsBlock").hidden = false;
+    }
+    document.getElementById("errorSection").hidden = false;
+  }
+  if (!code && !error) {
+    document.getElementById("noneSection").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
